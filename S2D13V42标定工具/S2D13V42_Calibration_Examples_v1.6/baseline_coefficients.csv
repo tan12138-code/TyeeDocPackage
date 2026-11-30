@@ -1,0 +1,4 @@
+# Line 1 contains 'a' coefficients (a0-a14); line 2 contains 'b' coefficients (b0-b14); line 3 contains 5 delays (MinOutputLineDelay,OutputLineDelay,MaxOutputLineDelay,HorzSyncDelay,VertSyncDelay)
+-2343,-1142,23027,431,1577,541,1003,200,-8801,336,378,-804,-96,8095,-203
+-2117,36822,-812,960,-77843,156,2168,1145,383404,266,-231,-1722,1,-346236,-66
+1,94,188,653,292

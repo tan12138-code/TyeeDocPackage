@@ -1,0 +1,20 @@
+<!-- Tyee Initialization Trigger Sysinit Only Example
+	This example triggers a system initialization and moves Tyee from INITIALIZATION Mode
+	to IDLE mode
+	
+	This example is configured for the following:
+	input display resolution: 1280x720
+	output display resolution: 1280x720
+	IDR resolution: 1280x720
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- Trigger System Initialization -->
+	<spi_write count="5" radix="16">69 10 00 01 00</spi_write>
+	<spi_write count="5" radix="16">69 10 00 00 00</spi_write>
+</aardvark>

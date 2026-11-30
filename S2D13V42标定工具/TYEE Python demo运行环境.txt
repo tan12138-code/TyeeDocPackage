@@ -1,0 +1,4 @@
+1. 安装 python 3.11.4 (64-bit) ：打开python-3.11.4-amd64.exe（见附件），勾选 Add python.exe to PATH，点击 Install Now 进行安装；
+2. 安装 opencv-python 4.11.0.86：打开cmd，输入命令 pip install opencv-python==4.11.0.86
+3. 安装 numpy 1.25.2：在cmd中输入命令 pip install numpy==1.25.2
+4. 在cmd中输入命令 pip list，查看 numpy 和 opencv-python 版本

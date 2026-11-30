@@ -1,0 +1,108 @@
+<!-- Tyee Input Blinding Detection Example
+	This example shows the method to setup and handle an Input Blinding
+	Detection error
+	
+	This example assumes that Tyee is configured with a valid initialization
+	and that Tyee is in IDLE Mode.
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- ******************************************************** -->
+	<!-- Input Blinding Detection SETUP 
+		 Uses: 
+		 - REG[9006] bit 13 - Blinding Detection Threshold #1 Error Raw Status
+		 - REG[900A] bit 13 - Blinding Detection Threshold #1 Error Masked Status
+		 - REG[900E] bit 13 - Blinding Detection Threshold #1 Error Enable
+		 - REG[9014] bit 3 - Blinding Detection Threshold #1 Error Blank Enable
+		 - REG[9018] bit 0 - Blinding Detection Enable
+		 - REG[901A] bits 13-8 - Blinding Detection Red Coefficient
+		 - REG[901A] bits 5-0 - Blinding Detection Green Coefficient
+		 - REG[901C] bits 5-0 - Blinding Detection Blue Coefficient
+		 - REG[901E]~[9020] - Blinding Threshold #1
+		 - REG[9026] bits 5-0 - Blinding Debounce Threshold #1
+		 - REG[9028]~[902A] - Blinding Error Value
+	 -->
+	<!-- ******************************************************** -->
+
+	<!-- ******************************************************** -->
+	<!-- Provide a black input image to Tyee. -->
+	<!-- ******************************************************** -->
+	
+	<!-- program typical blinding detection coefficents -->
+	<spi_write count="5" radix="16">69 1A 90 32 1C</spi_write>
+	<spi_write count="5" radix="16">69 1C 90 16 00</spi_write>
+	
+	<!-- Note: to evaluate potential blinding thresholds, set the threshold
+		 as zero and display a "good" image. A zero threshold will trigger
+		 an error and capture the brightness values in REG[9028]~[902A]
+
+		 For this example we will set the Blinding Threshold #1 to a very 
+		 small value so that an image of reasonable brightness will trigger
+		 an error, but the black image will not -->
+	<spi_write count="5" radix="16">69 1E 90 00 01</spi_write>
+	<spi_write count="5" radix="16">69 20 90 00 00</spi_write>
+
+	<!-- set de-bounce to 1 (register is value+1) -->
+	<spi_write count="5" radix="16">69 26 90 00 00</spi_write>
+
+	<!-- ensure that the status is clear -->
+	<spi_write count="5" radix="16">69 06 90 00 20</spi_write>
+
+	<!-- enable the error on IRQ0 and monitor IRQ0 -->
+	<spi_write count="5" radix="16">69 0E 90 00 20</spi_write>
+
+	<!-- enable Blinding Detection #1 -->
+	<spi_write count="5" radix="16">69 18 90 01 00</spi_write>
+
+	<!-- wait at least 1 frame -->
+	<sleep ms="500"/>
+
+	<!-- Blinding Detection error should NOT have occurred
+		 Confirm the following:
+		 - check Raw Status (REG[9006] bit 13)
+		 - check that IRQ0 is not triggered
+		 - check that Blinding Error Value registers are 0x0000 -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 28 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 2A 90 00 00 00 00</spi_write>
+
+
+	<!-- ******************************************************** -->
+	<!-- Provide a bright input image of 1280x720 resolution to Tyee. -->
+	<!-- ******************************************************** -->
+
+		<!-- wait at least 1 frame -->
+	<sleep ms="500"/>
+	
+	<!-- Blinding Detection error should have occurred
+		 Confirm the following:
+		 - check Raw Status (REG[9006] bit 13
+		 - check that IRQ0 has triggered
+		 - check that Blinding Error Value registers contain a brightness value -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 28 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 2A 90 00 00 00 00</spi_write>
+	
+	<!-- ******************************************************** -->
+	<!-- Correct the problem causing the error -->
+	<!-- ******************************************************** -->
+
+	<!-- If the cause of the IRQ0 interrupt was a Blinding Detection
+		 error, it can be cleared by:
+		 1. fixing the source of the error
+		 2. clearing the error status by writing "1" to the Raw Status bit -->
+	<spi_write count="5" radix="16">69 06 90 00 20</spi_write>
+	
+	<!-- After clearing the status bit, confirm the status is clear -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	
+	<!-- Perform a System Initialization to restore normal operation
+		 by writing the sequence below to REG[0010]-->
+	<spi_write count="5" radix="16">69 10 00 01 00</spi_write>
+	<spi_write count="5" radix="16">69 10 00 00 00</spi_write>
+</aardvark>

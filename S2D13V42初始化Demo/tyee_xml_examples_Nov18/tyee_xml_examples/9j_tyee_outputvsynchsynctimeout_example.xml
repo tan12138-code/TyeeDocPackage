@@ -1,0 +1,100 @@
+<!-- Tyee Output Vertical/Horizontal Sync Timeout Check Example
+	This example shows the method to setup and handle an Output Vertical/Horizontal
+	Sync Timeout Check error
+	
+	This example assumes that Tyee is configured with a valid initialization
+	and that Tyee is in IDLE Mode.
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- ******************************************************** -->
+	<!-- Output Vertical/Horizontal Sync Timeout Check SETUP
+		 Uses: 
+		 - REG[9006] bit 9 - Output Vertical Sync Timeout Raw Status
+		 - REG[900A] bit 9 - Output Vertical Sync Timeout Masked Status
+		 - REG[900E] bit 9 - Output Vertical Sync Timeout Enable
+		 - REG[9014] bit 9 - Output Vertical Sync Timeout Blank Enable
+		 - REG[001C] - Output Vertical Sync Watchdog 
+		 - REG[9006] bit 10 - Output Horizontal Sync Timeout Raw Status
+		 - REG[900A] bit 10 - Output Horizontal Sync Timeout Masked Status
+		 - REG[900E] bit 10 - Output Horizontal Sync Timeout Enable
+		 - REG[9014] bit 10 - Output Horizontal Sync Timeout Blank Enable
+		 - REG[001E] - Output Horizontal Sync Watchdog 
+	 -->
+	<!-- ******************************************************** -->
+
+	<!-- Configure the Output Vertical Sync Watchdog
+		 This setting determines the number of consecutive clock pulses
+		 between output vertical sync pulses before and error is generated
+		 
+		 For this example, we will use a value of 0x0FFF. -->
+	<spi_write count="5" radix="16">69 1C 00 FF 0F</spi_write>
+
+	<!-- Configure the Output Horizontal Sync Watchdog
+		 This setting determines the number of consecutive clock pulses
+		 between output horizontal sync pulses before and error is generated
+		 
+		 For this example, we will use a value of 0x1FFF. -->
+	<spi_write count="5" radix="16">69 1E 00 FF 1F</spi_write>
+
+	<!-- ensure the interrupts are clear by writing "1's" to the Raw Status bits -->
+	<spi_write count="5" radix="16">69 06 90 00 06</spi_write>
+	<!-- confirm the interrupt statuses are clear -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+
+	<!-- enable the Interrupts on IRQ0
+		 when these bits are enabled the error will cause an interrupt on IRQ0
+		 and the statuses will be shown in the Masked Status bits-->
+	<spi_write count="5" radix="16">69 0E 90 00 06</spi_write>
+	
+	<!-- enable the Blank Enables for the errors
+		 when these bits are enabled the display will be blanked when the error occurs -->
+	<spi_write count="5" radix="16">69 14 90 00 06</spi_write>
+
+
+	<!-- ******************************************************** -->
+	<!-- Output Vertical/Horizontal Sync Timeout Check HANDLING
+		 The status of the Output Vertical/Horizontal Sync Timeout errors
+		 can be monitored using the IRQ0 pin, or by polling the Raw Status
+		 bits. If an error is detected via the IRQ0 pin, the error type
+		 should be confirmed by reading the IRQ0 Raw Status
+		 (REG[9006]~[9008] or IRQ0 Masked Status (REG[900A]~[900C].
+	-->
+	<!-- ******************************************************** -->
+
+	<!-- For this example, if an Output Vertical/Horizontal Sync Timeout
+		 error has occurred it would be expected that:
+		 - the Raw Status bit (REG[9006 bit 9 or 10) should be set
+		 - the Masked Status bit (REG[900A] bit 9 or 10) should be set
+		 - IRQ0 should be triggered
+		 - the Display should be blanked 
+		 
+		 The Raw and Masked status bit states for the Output Vertical/Horizontal
+		 Sync Timeout errors can be confirmed using the following 2 commands -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 0A 90 00 00 00 00</spi_write>
+
+	<!-- ******************************************************** -->
+	<!-- Correct the problem causing the error -->
+	<!-- ******************************************************** -->
+	
+	<!-- If the cause of the IRQ0 interrupt was an Output Vertical/Horizontal
+		 Sync Timeout error, it can be cleared by:
+		 1. fixing the source of the error
+		 2. clearing the error status by writing "1's" to the Raw Status bits -->
+	<spi_write count="5" radix="16">69 06 90 00 06</spi_write>
+	
+	<!-- After clearing the status bit, confirm the status is clear -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	
+	<!-- Perform a System Initialization to restore normal operation
+		 by writing the sequence below to REG[0010]-->
+	<spi_write count="5" radix="16">69 10 00 01 00</spi_write>
+	<spi_write count="5" radix="16">69 10 00 00 00</spi_write>
+
+</aardvark>

@@ -1,0 +1,93 @@
+<!-- Tyee Generic Error IRQ0 Handling Example
+	This example shows the method to setup and handle a Generic Error Interrupt
+	
+	This example assumes that Tyee is configured with a valid initialization
+	and that Tyee is in IDLE Mode.
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- ******************************************************** -->
+	<!-- Generic Error Interrupt SETUP
+		 Uses: 
+		 - REG[9006] - Interrupt IRQ0 Raw Status Register 0
+		 - REG[9008] - Interrupt IRQ0 Raw Status Register 1
+		 - REG[900A] - Interrupt IRQ0 Masked Status Register 0
+		 - REG[900C] - Interrupt IRQ0 Masked Status Register 1
+		 - REG[900E] - Interrupt IRQ0 Control Register 0
+		 - REG[9010] - Interrupt IRQ0 Control Register 1
+		 - REG[9014] - Error Blank Control Register 0
+		 - REG[9016] - Error Blank Control Register 1
+	 -->
+	<!-- ******************************************************** -->
+
+	<!-- Clear the interrupts
+		 Ensure the interrupts to be used is clear by writing a "1" to the Raw Status bits
+		 Alternately, to ensure all interrupts are clear write 0xFFFF to both Raw Status registers
+		 as shown by the commands shown below -->
+	<spi_write count="5" radix="16">69 06 90 FF FF</spi_write>
+	<spi_write count="5" radix="16">69 08 90 FF FF</spi_write>
+	
+	<!-- confirm the interrupt statuses are clear by reading the Raw Status registers -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+
+	<!-- Enable the IRQ0 Interrupts
+		 Each bit in the Enable Registers controls a specific error and when these bits are
+		 enabled the error will cause an interrupt on IRQ0. Also, the statuses will be shown
+		 in the Masked Status bits
+		 For this example we will enable the:
+		   - System Controller Error
+		   - Output Resolution Mismatch Error
+		   - Rx Input Clock Stop Error
+		   - Line Buffer Integrity Check Error -->
+	<spi_write count="5" radix="16">69 0E 90 02 90</spi_write>
+	<spi_write count="5" radix="16">69 10 90 08 00</spi_write>
+	
+	<!-- Enable the Blank Enable function for the errors, if desired
+		 For the example, the Rx Input Clock Stop Error does not need to set the Blank Enable
+		 because the display is automatically blanked if the error occurs-->
+	<spi_write count="5" radix="16">69 14 90 00 90</spi_write>
+	<spi_write count="5" radix="16">69 16 90 08 00</spi_write>
+
+
+	<!-- ******************************************************** -->
+	<!-- Generic Error Interrupt  HANDLING
+		 The status of the Errors can be monitored using the IRQ0 pin, or by polling the
+		 Raw Status bits. If an error is detected via the IRQ0 pin, the error type
+		 should be confirmed by reading the IRQ0 Raw Status
+		 (REG[9006]~[9008] or IRQ0 Masked Status (REG[900A]~[900C].
+	-->
+	<!-- ******************************************************** -->
+
+	<!-- For this example, IRQ0 has been triggered and the actual error can be confirmed
+		 using either the Raw or Masked status bits. The following 2 commands read the
+		 Raw Status registers -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+
+	<!-- ******************************************************** -->
+	<!-- Correct the problem causing the error -->
+	<!-- ******************************************************** -->
+	
+	<!-- Once the cause of the IRQ0 interrupt is determined, it can be cleared by:
+		 1. fixing the source of the error
+		 2. clearing the error status by writing "1's" to the Raw Status bits
+		
+		 If we assume the error was a Line Buffer Integrity Check error, the 
+		 following command would clear the error. -->
+	<spi_write count="5" radix="16">69 08 90 08 00</spi_write>
+	
+	<!-- After clearing the status bit, confirm the status is clear -->
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+	
+	<!-- Perform a System Initialization to restore normal operation
+		 by writing the sequence below to REG[0010]-->
+	<spi_write count="5" radix="16">69 10 00 01 00</spi_write>
+	<spi_write count="5" radix="16">69 10 00 00 00</spi_write>
+
+</aardvark>

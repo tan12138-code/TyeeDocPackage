@@ -1,0 +1,35 @@
+<!-- Tyee Register Sequential Write Example
+	This example demonstrates register writes for Tyee.
+	- single writes
+	- sequential writes
+	- single writes with CRC
+	- sequential writes with CRC
+
+-->
+
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- Write some values to the Scratch registers using single writes -->
+	<!--                  Command Byte Index Value   -->
+	<!--                           |  |     |     |-->
+	<spi_write count="5" radix="16">69 06 00 34 12</spi_write>
+	<spi_write count="5" radix="16">69 08 00 A5 A5</spi_write>
+	<spi_write count="5" radix="16">69 0A 00 5A 5A</spi_write>
+	<spi_write count="5" radix="16">69 0C 00 DC FE</spi_write>
+
+	<spi_write count="5" radix="16">69 06 00 34 12</spi_write>
+	<spi_write count="5" radix="16">69 08 00 A5 A5</spi_write>
+	<spi_write count="5" radix="16">69 0A 00 5A 5A</spi_write>
+	<!-- Banking                          |  |     |     |-->
+	<spi_write count="5" radix="16">69 1C 30 01 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 30 00 FF</spi_write>
+	<spi_write count="5" radix="16">69 20 30 00 00</spi_write>
+	
+	<!--spi_write count="5" radix="16">69 10 00 01 00</spi_write-->
+	<!--spi_write count="5" radix="16">69 10 00 00 00</spi_write-->
+	
+</aardvark>

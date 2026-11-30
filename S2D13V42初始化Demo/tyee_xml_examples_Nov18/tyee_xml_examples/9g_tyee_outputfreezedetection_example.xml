@@ -1,0 +1,92 @@
+<!-- Tyee Output Image CRC Freeze Detection Example
+	This example shows the method to setup and handle an Output Image Freeze
+	Detection error
+	
+	This example assumes that Tyee is configured with a valid initialization
+	and that Tyee is in IDLE Mode.
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- ******************************************************** -->
+	<!-- Output Image CRC Freeze Detection SETUP
+		 Uses: 
+		 - REG[9008] bit 14 - Output Image CRC Freeze Raw Status
+		 - REG[900C] bit 14 - Output Image CRC Freeze Masked Status
+		 - REG[9010] bit 14 - Output Image CRC Freeze Enable
+		 - REG[9016] bit 14 - Output Image CRC Freeze Blank Enable
+		 - REG[A022] bit 2 - Output Video Stream Freeze Detection Enable
+		 - REG[A024] - Output Video Data Freeze Detection Threshold 
+	 -->
+	<!-- ******************************************************** -->
+
+	<!-- Configure the Freeze Detection Threshold
+		 This setting determines the number of consecutive frames which have the
+		 the same calculated CRC before and error is generated.
+		 
+		 For this example, we will use a value of 0xF0. -->
+	<spi_write count="5" radix="16">69 24 A0 F0 00</spi_write>
+
+	<!-- ensure the interrupt is clear by writing "1" to the Raw Status bit -->
+	<spi_write count="5" radix="16">69 08 90 00 40</spi_write>
+	<!-- confirm ths interrupt status is clear -->
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+	
+	<!-- Enable Output Video Stream Freeze Detection -->
+	<spi_write count="5" radix="16">69 22 A0 04 00</spi_write>
+
+	<!-- enable the Interrupt on IRQ0
+		 when this bit is enabled the error will cause an interrupt on IRQ0
+		 and the status will be shown in the Masked Status bit-->
+	<spi_write count="5" radix="16">69 10 90 00 40</spi_write>
+	
+	<!-- enable the Blank Enable for the error
+		 when this bit is enabled the display will be blanked when the error occurs -->
+	<spi_write count="5" radix="16">69 16 90 00 40</spi_write>
+
+
+	<!-- ******************************************************** -->
+	<!-- Output Image CRC Freeze Detection HANDLING
+		 The status of the Output Image CRC Freeze Detection error can be monitored
+		 using the IRQ0 pin, or by polling the Raw Status bits. If an 
+		 error is detected via the IRQ0 pin, the error type should be
+		 confirmed by reading the IRQ0 Raw Status (REG[9006]~[9008] or
+		 IRQ0 Masked Status (REG[900A]~[900C].
+	-->
+	<!-- ******************************************************** -->
+
+	<!-- For this example, if an Output Image CRC Freeze Detection error
+		 has occurred it would be expected that:
+		 - the Raw Status bit (REG[9008 bit 14) should be set
+		 - the Masked Status bit (REG[900C] bit 14) should be set
+		 - IRQ0 should be triggered
+		 - the Display should be blanked 
+		 
+		 The Raw and Masked status bit states for the Input Video Freeze
+		 CRC Mismatch error can be confirmed using the following 2 commands -->
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 0C 90 00 00 00 00</spi_write>
+
+	<!-- ******************************************************** -->
+	<!-- Correct the problem causing the error -->
+	<!-- ******************************************************** -->
+	
+	<!-- If the cause of the IRQ0 interrupt was an Output Image CRC Freeze 
+		 Detection error, it can be cleared by:
+		 1. fixing the source of the error
+		 2. clearing the error status by writing "1" to the Raw Status bit -->
+	<spi_write count="5" radix="16">69 08 90 00 40</spi_write>
+	
+	<!-- After clearing the status bit, confirm the status is clear -->
+	<spi_write count="7" radix="16">A5 08 90 00 00 00 00</spi_write>
+	
+	<!-- Perform a System Initialization to restore normal operation
+		 by writing the sequence below to REG[0010]-->
+	<spi_write count="5" radix="16">69 10 00 01 00</spi_write>
+	<spi_write count="5" radix="16">69 10 00 00 00</spi_write>
+
+</aardvark>

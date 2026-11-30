@@ -1,0 +1,426 @@
+<!-- Tyee Initialization Nosysinit Example
+	This example initializes Tyee using a basic initialization sequence but does not trigger
+	a system initialization and remains in INITIALIZATION MODE.
+	
+	This example is configured for the following:
+	input display resolution: 1280x720
+	output display resolution: 1280x720
+	IDR resolution: 1280x720
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- Do a soft reset and give it time to complete -->
+	<spi_write count="5" radix="16">69 0E 00 5B 6E</spi_write>
+	<sleep ms="100"/>
+
+	<!-- Send basic register sequence -->
+	<!-- Set System Registers -->
+	<spi_write count="5" radix="16">69 06 00 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 00 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A 00 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 00 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 00 16 00</spi_write>
+	<spi_write count="5" radix="16">69 16 00 76 02</spi_write>
+	<spi_write count="5" radix="16">69 18 00 20 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 00 4D 0A</spi_write>
+	<spi_write count="5" radix="16">69 1C 00 4D 0A</spi_write>
+	<spi_write count="5" radix="16">69 1E 00 FF 1F</spi_write>
+
+	<!-- Set Clock Configuration Registers -->
+	<spi_write count="5" radix="16">69 00 10 01 00</spi_write>
+	<spi_write count="5" radix="16">69 02 10 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 10 0B 0A</spi_write>
+	<spi_write count="5" radix="16">69 06 10 21 0B</spi_write>
+	<spi_write count="5" radix="16">69 0A 10 90 02</spi_write>
+	<spi_write count="5" radix="16">69 0C 10 90 02</spi_write>
+
+	<!-- Set Input Display Registers -->
+	<spi_write count="5" radix="16">69 00 20 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 20 00 05</spi_write>
+	<spi_write count="5" radix="16">69 04 20 D0 02</spi_write>
+	<spi_write count="5" radix="16">69 06 20 07 00</spi_write>
+
+	<!-- Set Input Data Region Registers -->
+	<spi_write count="5" radix="16">69 08 20 00 05</spi_write>
+	<spi_write count="5" radix="16">69 0A 20 D0 02</spi_write>
+	<spi_write count="5" radix="16">69 0C 20 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0E 20 00 00</spi_write>
+
+	<!-- Set OpenLDI Input Interface Registers -->
+	<spi_write count="5" radix="16">69 10 20 CC 00</spi_write>
+	<spi_write count="5" radix="16">69 12 20 01 00</spi_write>
+
+	<!-- Set Output Display Registers -->
+	<spi_write count="5" radix="16">69 00 30 00 05</spi_write>
+	<spi_write count="5" radix="16">69 02 30 D0 02</spi_write>
+	<spi_write count="5" radix="16">69 04 30 72 06</spi_write>
+	<spi_write count="5" radix="16">69 06 30 04 01</spi_write>
+	<spi_write count="5" radix="16">69 08 30 28 00</spi_write>
+	<spi_write count="5" radix="16">69 0A 30 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 30 EE 02</spi_write>
+	<spi_write count="5" radix="16">69 0E 30 19 00</spi_write>
+	<spi_write count="5" radix="16">69 10 30 05 00</spi_write>
+	<spi_write count="5" radix="16">69 12 30 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 30 07 00</spi_write>
+
+	<!-- Set Output Timing Registers -->
+	<spi_write count="5" radix="16">69 16 30 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 30 00 05</spi_write>
+	<spi_write count="5" radix="16">69 1A 30 50 00</spi_write>
+	<spi_write count="5" radix="16">69 1C 30 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 30 00 FF</spi_write>
+	<spi_write count="5" radix="16">69 20 30 00 00</spi_write>
+
+	<!-- Set OpenLDI Output Interface Registers -->
+	<spi_write count="5" radix="16">69 22 30 10 00</spi_write>
+	<spi_write count="5" radix="16">69 24 30 80 12</spi_write>
+
+	<!-- Set Warp Engine Registers -->
+	<spi_write count="5" radix="16">69 00 40 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 40 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 40 03 00</spi_write>
+	<spi_write count="5" radix="16">69 06 40 50 00</spi_write>
+
+	<!-- Set Non AR Region Registers -->
+	<spi_write count="5" radix="16">69 08 40 7A 02</spi_write>
+	<spi_write count="5" radix="16">69 0A 40 18 02</spi_write>
+	<spi_write count="5" radix="16">69 0C 40 5C 00</spi_write>
+	<spi_write count="5" radix="16">69 0E 40 2B 00</spi_write>
+	<spi_write count="5" radix="16">69 10 40 8C 02</spi_write>
+	<spi_write count="5" radix="16">69 12 40 57 02</spi_write>
+	<spi_write count="5" radix="16">69 14 40 36 00</spi_write>
+	<spi_write count="5" radix="16">69 16 40 31 00</spi_write>
+
+	<!-- Set Warp Polynomial Parameter Registers -->
+	<spi_write count="5" radix="16">69 00 50 A5 D9</spi_write>
+	<spi_write count="5" radix="16">69 04 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 06 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 50 00 80</spi_write>
+	<spi_write count="5" radix="16">69 0E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 10 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 12 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 16 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 20 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 30 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 32 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 34 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 36 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 38 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 40 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 42 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 44 50 00 80</spi_write>
+	<spi_write count="5" radix="16">69 46 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 48 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 50 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 52 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 54 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 56 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 58 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 60 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 62 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 64 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 66 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 68 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6C 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6E 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 70 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 72 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 74 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 76 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 78 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 7A 50 00 00</spi_write>
+	<spi_write count="5" radix="16">69 00 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 06 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 60 00 80</spi_write>
+	<spi_write count="5" radix="16">69 0A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 10 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 12 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 16 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 20 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 30 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 32 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 34 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 36 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 38 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 40 60 00 80</spi_write>
+	<spi_write count="5" radix="16">69 42 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 44 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 46 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 48 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 50 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 52 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 54 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 56 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 58 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 60 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 62 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 64 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 66 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 68 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6A 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6C 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6E 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 70 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 72 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 74 60 00 00</spi_write>
+	<spi_write count="5" radix="16">69 76 60 00 00</spi_write>
+
+	<!-- Set Warp Global Transform Parameter Registers -->
+	<spi_write count="5" radix="16">69 00 70 A5 D9</spi_write>
+	<spi_write count="5" radix="16">69 04 70 00 80</spi_write>
+	<spi_write count="5" radix="16">69 06 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0E 70 00 80</spi_write>
+	<spi_write count="5" radix="16">69 10 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 12 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 70 00 80</spi_write>
+	<spi_write count="5" radix="16">69 16 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1C 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 70 00 80</spi_write>
+	<spi_write count="5" radix="16">69 20 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 70 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2A 70 00 00</spi_write>
+
+	<!-- Set Warp Local Transform Parameter Registers -->
+	<spi_write count="5" radix="16">69 00 80 A5 D9</spi_write>
+	<spi_write count="5" radix="16">69 04 80 00 80</spi_write>
+	<spi_write count="5" radix="16">69 06 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0E 80 00 80</spi_write>
+	<spi_write count="5" radix="16">69 10 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 12 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 80 00 80</spi_write>
+	<spi_write count="5" radix="16">69 16 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1C 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 80 00 80</spi_write>
+	<spi_write count="5" radix="16">69 20 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2A 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2C 80 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2E 80 00 00</spi_write>
+
+	<!-- Set GPIO Registers -->
+	<spi_write count="5" radix="16">69 00 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 90 00 00</spi_write>
+
+	<!-- Set Interrupt and Status Registers -->
+	<spi_write count="5" radix="16">69 0E 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 10 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 14 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 16 90 00 00</spi_write>
+
+	<!-- Set Blinding Detection Registers -->
+	<spi_write count="5" radix="16">69 18 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A 90 26 13</spi_write>
+	<spi_write count="5" radix="16">69 1C 90 07 00</spi_write>
+	<spi_write count="5" radix="16">69 1E 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 20 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 90 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2C 90 01 00</spi_write>
+	<spi_write count="5" radix="16">69 2E 90 00 00</spi_write>
+
+	<!-- Set Register CRC Registers -->
+	<spi_write count="5" radix="16">69 00 A0 A5 D9</spi_write>
+	<spi_write count="5" radix="16">69 02 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 A0 00 00</spi_write>
+
+	<!-- Set Input Video CRC Registers -->
+	<spi_write count="5" radix="16">69 08 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A A0 30 02</spi_write>
+	<spi_write count="5" radix="16">69 0C A0 18 01</spi_write>
+	<spi_write count="5" radix="16">69 0E A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 10 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 12 A0 7C 01</spi_write>
+	<spi_write count="5" radix="16">69 14 A0 FF 00</spi_write>
+
+	<!-- Set Output Video CRC Registers -->
+	<spi_write count="5" radix="16">69 22 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 A0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 A0 00 00</spi_write>
+
+	<!-- Set Warp Polynomial CRC Registers -->
+	<spi_write count="5" radix="16">69 00 B0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 B0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 B0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 06 B0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 B0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A B0 00 00</spi_write>
+
+	<!-- Set Histogram Registers -->
+	<spi_write count="5" radix="16">69 00 C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 02 C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 04 C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 06 C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0A C0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0C C0 00 00</spi_write>
+
+	<!-- Set Occlusion Registers -->
+	<spi_write count="5" radix="16">69 00 D0 A5 D9</spi_write>
+	<spi_write count="5" radix="16">69 04 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 06 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 08 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 0E D0 26 13</spi_write>
+	<spi_write count="5" radix="16">69 10 D0 07 00</spi_write>
+	<spi_write count="5" radix="16">69 12 D0 01 00</spi_write>
+	<spi_write count="5" radix="16">69 14 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 16 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 18 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 1E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 20 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 22 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 24 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 26 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 28 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 2E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 30 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 32 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 34 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 36 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 38 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 3E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 40 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 42 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 44 D0 32 32</spi_write>
+	<spi_write count="5" radix="16">69 46 D0 32 00</spi_write>
+	<spi_write count="5" radix="16">69 48 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 4E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 50 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 52 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 54 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 56 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 58 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 5E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 60 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 62 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 64 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 66 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 68 D0 00 02</spi_write>
+	<spi_write count="5" radix="16">69 6A D0 00 02</spi_write>
+	<spi_write count="5" radix="16">69 6C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 6E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 70 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 72 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 74 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 76 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 78 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 7A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 7C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 7E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 80 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 82 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 84 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 86 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 88 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 8A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 8C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 8E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 90 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 92 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 94 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 96 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 98 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 9A D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 9C D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 9E D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 A0 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 A2 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 A4 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 A6 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 A8 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 AA D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 AC D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 AE D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 B0 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 B2 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 B4 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 B6 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 B8 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 BA D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 BC D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 BE D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 C0 D0 00 00</spi_write>
+	<spi_write count="5" radix="16">69 C2 D0 00 00</spi_write>
+	
+	<!-- NOTE: Does not trigger a system initialization -->	
+</aardvark>

@@ -1,0 +1,12 @@
+此演示代码是为了方便对TYEE的硬件进行简单的调试，考察硬件的基本工作情况，不适用于产品。
+代码由以下部分组成：
+1. 初始化列表：TYEE_REG tyeeInitRegisterTable[]。
+	表里的数据主要包括寄存器的地址，及其值。用以初始化TYEE芯片，具体的内容应该根据实际的硬件来制定。
+2. 寄存器读：int tyeeReadRegister(unsigned short Register, unsigned short * Value)。
+	寄存器的读采用了最基本的SPI普通读，没有使用任何TYEE的安全特性，如CRC等。
+3. 寄存器写：int tyeeWriteRegister(unsigned short Register, unsigned short Value)
+	寄存器的读采用了最基本的SPI普通写，没有使用任何TYEE的安全特性，如CRC等。
+4. 初始化函数：int tyeeInit(TYEE_REG * InitRegisters, unsigned short Count)。
+	使用传入的初始化列表来初始化TYEE。
+5. 测试程序：int tyeeTest(void)
+	用于测试TYEE初始化。

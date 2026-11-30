@@ -1,0 +1,45 @@
+<!-- Tyee Register Sequential Write Example
+	This example demonstrates register reads for Tyee.
+	- single reads
+	- sequential reads
+
+-->
+
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+	<!-- Do a soft reset and give it time to complete -->
+	<spi_write count="5" radix="16">69 0E 00 5B 6E</spi_write>
+	<sleep ms="100"/>
+
+	<!-- Write some values to the Scratch registers so we can read them back -->
+	<spi_write count="5" radix="16">69 06 00 34 12</spi_write>
+	<spi_write count="5" radix="16">69 08 00 A5 A5</spi_write>
+	<spi_write count="5" radix="16">69 0A 00 5A 5A</spi_write>
+	<spi_write count="5" radix="16">69 0C 00 DC FE</spi_write>
+
+	<!-- Now Read Back values to the Scratch registers to confirm values -->
+	<!-- NOTES: - reads require a dummy cycle before the first read -->
+	<!--        - read values are returned in the Transaction Log window -->
+	<!--                       Command       Dummy  Read   -->
+	<!--                          Byte Index Cycle  Bytes   -->
+	<!--                           |  |     |     |     |   -->
+	<spi_write count="7" radix="16">A5 06 00 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 08 00 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 0A 00 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 0C 00 00 00 00 00</spi_write>
+	
+	<!-- Write some values to the Scratch registers using sequential writes-->
+	<spi_write count="11" radix="16">69 06 00 FE DC AB 56 81 59 AB CD</spi_write>
+	
+	<!-- Read back the values using sequential reads-->
+	<!-- NOTES: - dummy cycle is only required before the first read in the sequence-->
+	<!--        - read values are returned in the Transaction Log window -->
+	<!--                        Command Start Dummy                            -->
+	<!--                           Byte Index Cycle        Read Bytes          -->
+	<!--                            |  |     |     |                       |   -->
+	<spi_write count="13" radix="16">A5 06 00 00 00 00 00 00 00 00 00 00 00</spi_write>
+</aardvark>

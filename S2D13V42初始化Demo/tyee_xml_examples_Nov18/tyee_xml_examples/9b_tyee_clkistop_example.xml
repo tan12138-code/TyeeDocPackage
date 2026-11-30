@@ -1,0 +1,67 @@
+<!-- Tyee CLKI Stop Error Example
+	This example shows the method to setup and handle a CLKI Stop Error 
+	
+	This example assumes that Tyee is configured with a valid initialization
+	and that Tyee is in IDLE Mode.
+	
+-->
+<aardvark>
+	<!-- Configure communication info -->
+	<configure i2c="1" spi="1"/>
+	<spi_config polarity="rising/falling" phase="sample/setup" bitorder="msb" ss="active_low"/>
+	<spi_bitrate khz="8000"/>
+
+
+	<!-- ******************************************************** -->
+	<!-- CLKI Stop Error SETUP
+		 Uses: 
+		 - REG[9012] bits 3-2 - CLKI Stop Error  Raw Status
+		 
+		 NOTE: There is no setup required for the CLKI Stop error. The interrupt
+		 is non-maskable and it always generates an interrupt on IRQ1.
+	 -->
+	<!-- ******************************************************** -->
+
+	<!-- the CLKI Stop Raw Status bits can be read using the command below -->
+	<spi_write count="7" radix="16">A5 06 90 00 00 00 00</spi_write>
+
+
+	<!-- ******************************************************** -->
+	<!-- CLKI Stop Error HANDLING
+		 The status of the CLKI Stop Error is reported via IRQ1. It is 
+		 non-maskable and if an IRQ1 interrupt is triggered, the following
+		 process should be used to recover.
+	-->
+	<!-- ******************************************************** -->
+
+	<!-- The first step is to determine if the Host Interface is running. To do this
+		 perform the following steps.
+		 1. Write a value to Scratch Register 0 (REG[0006])
+		 2. Read the Product Code from REG[0002] and confirm value is 0x0065
+		 3. Read and confirm the previously written value from REG[0006]
+		 -->
+	<spi_write count="5" radix="16">69 06 00 A5 B1</spi_write>
+	<spi_write count="7" radix="16">A5 02 00 00 00 00 00</spi_write>
+	<spi_write count="7" radix="16">A5 06 00 00 00 00 00</spi_write>
+	
+	<!-- If the Host receives the expected values, it is not a CLKI Stop error.
+		 -Read REG[9012] bits 1-0 to determine the error and handle the error
+		  accordingly.
+		 
+		 If the Host cannot read the expected values, it is a CLKI Stop error.
+		 - Fix the CLKI failure and continue through the steps below
+		 -->
+		 
+	<!-- This example assumes that the SPI interface is being used, so to test
+		 whether Host communications have been restored read REG[9012] and
+		 confirm whether bits 3-2 == 10b
+		 
+		 NOTE: Write/Read accesses are valid from the second access onward after
+			   setting SCS = 1
+		 --> 
+	<spi_write count="7" radix="16">A5 12 90 00 00 00 00</spi_write>
+
+	<!-- If reading REG[9012] bits 3-2 return 10b, clear the error status -->
+	<spi_write count="5" radix="16">69 06 90 0B 00</spi_write>
+
+</aardvark>
